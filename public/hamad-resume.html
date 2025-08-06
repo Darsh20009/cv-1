@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حمد ماجد بن محمد شبيلي - السيرة الذاتية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="3" fill="rgba(255,255,255,0.05)"/><circle cx="40" cy="80" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .title {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #16a34a;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #22c55e;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #ffd700;
+            border-radius: 2px;
+        }
+        
+        .experience-item {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+        
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            color: #16a34a;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .period {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .job-description {
+            color: #475569;
+            line-height: 1.7;
+        }
+        
+        .job-description ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+        
+        .job-description li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-right: 20px;
+        }
+        
+        .job-description li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .skill-category h4 {
+            color: #16a34a;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .skill-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 3px;
+            box-shadow: 0 2px 4px rgba(34, 197, 94, 0.3);
+        }
+        
+        .education {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .education h4 {
+            color: #92400e;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .education p {
+            color: #a16207;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">HS</div>
+                <h1 class="name">حمد ماجد بن محمد شبيلي</h1>
+                <p class="title">مندوب مبيعات وتسويق متخصص في الأجهزة الإلكترونية</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>mjmjh1121@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+966597290951</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>الرياض، المملكة العربية السعودية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- الملخص المهني -->
+            <section class="section">
+                <h2 class="section-title">الملخص المهني</h2>
+                <p style="color: #475569; line-height: 1.8; font-size: 1.1rem;">
+                    مندوب مبيعات متخصص في الأجهزة الإلكترونية بخبرة عامين في نجمة الهواتف للجولات. أتميز بالقدرة على فهم احتياجات العملاء وتقديم الحلول المناسبة وتحقيق أهداف المبيعات. حاصل على شهادة الثانوية العامة بمرتبة الشرف ومؤهل للإبداع والتميز في أي فريق عمل. أسعى دائماً لتحقيق أهداف المبيعات من خلال بناء علاقات إيجابية مع العملاء وتطوير مهاراتي المهنية باستمرار.
+                </p>
+            </section>
+
+            <!-- الخبرة المهنية -->
+            <section class="section">
+                <h2 class="section-title">الخبرة المهنية</h2>
+                
+                <div class="experience-item">
+                    <h3 class="job-title">مندوب مبيعات الأجهزة الإلكترونية</h3>
+                    <p class="company">نجمة الهواتف للجولات - الرياض</p>
+                    <p class="period">مايو 2023 - مايو 2025</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>تحديد وجدولة الزيارات للعملاء المحتملين والحاليين</li>
+                            <li>عرض وتوضيح ميزات الأجهزة الإلكترونية للعملاء</li>
+                            <li>تحقيق أهداف المبيعات الشهرية والربع سنوية</li>
+                            <li>تحليل احتياجات العملاء واقتراح المنتجات المناسبة</li>
+                            <li>إعداد وتقديم عروض أسعار ومقترحات للعملاء</li>
+                            <li>التفاوض على الأسعار وشروط البيع مع العملاء</li>
+                            <li>تتبع الطلبات والتأكد من تسليم المنتجات في الوقت المحدد</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <h3 class="job-title">دورة التسويق وفهم العميل</h3>
+                    <p class="company">شركة معك</p>
+                    <p class="period">أغسطس 2024 - فبراير 2025</p>
+                    <div class="job-description">
+                        <ul>
+                            <li>تطوير مهارات التسويق والفهم العميق لاحتياجات العملاء</li>
+                            <li>تعلم استراتيجيات التسويق الحديثة وتطبيقها عملياً</li>
+                            <li>دراسة سلوك المستهلك وتحليل السوق</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المهارات -->
+            <section class="section">
+                <h2 class="section-title">المهارات المهنية</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>مهارات المبيعات</h4>
+                        <span class="skill-tag">مهارات التواصل الفعال</span>
+                        <span class="skill-tag">خدمة العملاء المتميزة</span>
+                        <span class="skill-tag">القدرة على الإقناع</span>
+                        <span class="skill-tag">تحليل المنافسة</span>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>مهارات التواصل</h4>
+                        <span class="skill-tag">الالتزام بالمواعيد</span>
+                        <span class="skill-tag">الابتكار والإبداع</span>
+                        <span class="skill-tag">الإخلاص والنزاهة</span>
+                        <span class="skill-tag">العمل الجماعي</span>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>مهارات إضافية</h4>
+                        <span class="skill-tag">تحقيق أهداف المبيعات</span>
+                        <span class="skill-tag">إدارة الوقت</span>
+                        <span class="skill-tag">التخطيط الاستراتيجي</span>
+                        <span class="skill-tag">الثقة بالنفس</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- التعليم -->
+            <section class="section">
+                <h2 class="section-title">التعليم</h2>
+                <div class="education">
+                    <h4>شهادة الثانوية العامة</h4>
+                    <p>بمرتبة الشرف - معدل تراكمي مرتفع</p>
+                </div>
+            </section>
+
+            <!-- الإنجازات -->
+            <section class="section">
+                <h2 class="section-title">الإنجازات المهنية</h2>
+                
+                <div class="experience-item">
+                    <h3 class="job-title">تحقيق أهداف المبيعات</h3>
+                    <div class="job-description">
+                        <p>تحقيق أهداف المبيعات الشهرية والربع سنوية بنسبة عالية من خلال فهم احتياجات العملاء وتقديم الحلول المناسبة.</p>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <h3 class="job-title">بناء علاقات العملاء</h3>
+                    <div class="job-description">
+                        <p>تطوير قاعدة عملاء قوية ومتنوعة من خلال التواصل الفعال وتقديم خدمة عملاء متميزة.</p>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <h3 class="job-title">التميز الأكاديمي</h3>
+                    <div class="job-description">
+                        <p>حاصل على شهادة الثانوية العامة بمرتبة الشرف مع معدل تراكمي مرتفع، مما يعكس التفوق الأكاديمي والمثابرة.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">HS</div>
+            <p style="margin-bottom: 10px;">مستعد للانضمام لفريقكم وتحقيق المزيد من النجاحات</p>
+            <p style="opacity: 0.7;">© 2025 حمد ماجد بن محمد شبيلي. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+</body>
+</html>

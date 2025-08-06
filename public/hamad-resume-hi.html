@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>हमद माजिद बिन मोहम्मद शुबैली - बिक्री और मार्केटिंग प्रतिनिधि</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6366f1 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-elements::before,
+        .floating-elements::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+        
+        .floating-elements::before {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            top: 20%;
+            left: 10%;
+            animation-delay: -5s;
+        }
+        
+        .floating-elements::after {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #06d6a0, #ffd60a);
+            top: 60%;
+            right: 15%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(20px) rotate(240deg); }
+        }
+        
+        .resume-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            animation: slideInUp 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 2;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .resume-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06d6a0, #ffd60a, #ff006e);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #4338ca 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: backgroundMove 20s linear infinite;
+        }
+        
+        @keyframes backgroundMove {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+            animation: profilePulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes profilePulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(255, 255, 255, 0.5); }
+        }
+        
+        .name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(45deg, #ffffff, #f0f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+            min-height: 800px;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 50px 40px;
+            border-right: 1px solid #e2e8f0;
+        }
+        
+        .content {
+            padding: 50px 40px;
+            background: white;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1e293b;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-level {
+            font-size: 0.9rem;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+        
+        .experience-item, .project-item {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 15px;
+            border-left: 4px solid #3b82f6;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .experience-item:hover, .project-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-title, .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .company, .project-tech {
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 5px;
+        }
+        
+        .duration {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .description {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background: linear-gradient(45deg, #e0e7ff, #c7d2fe);
+            color: #3730a3;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.6);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header {
+                padding: 50px 20px;
+            }
+            
+            .sidebar, .content {
+                padding: 30px 20px;
+            }
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .floating-elements,
+            .download-btn {
+                display: none;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+                background: white;
+            }
+            
+            .print-only {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements"></div>
+    
+    <div class="resume-container">
+        <header class="header">
+            <div class="profile-image">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h1 class="name">हमद माजिद बिन मोहम्मद शुबैली</h1>
+            <p class="title">बिक्री और मार्केटिंग प्रतिनिधि | इलेक्ट्रॉनिक्स विशेषज्ञ</p>
+            <div class="contact-info">
+                <a href="mailto:mjmjh1121@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>mjmjh1121@gmail.com</span>
+                </a>
+                <a href="https://wa.me/966597290951" class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>+966597290951</span>
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>रियाद, सऊदी अरब</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <section class="section">
+                    <h2 class="section-title">मुख्य कौशल</h2>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-handshake" style="color: #3b82f6;"></i>
+                            ग्राहक सेवा
+                        </div>
+                        <div class="skill-level">विशेषज्ञ</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-chart-line" style="color: #06d6a0;"></i>
+                            बिक्री उपलब्धि
+                        </div>
+                        <div class="skill-level">उन्नत</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-comments" style="color: #8b5cf6;"></i>
+                            संचार
+                        </div>
+                        <div class="skill-level">विशेषज्ञ</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-mobile-alt" style="color: #ffd60a;"></i>
+                            इलेक्ट्रॉनिक्स ज्ञान
+                        </div>
+                        <div class="skill-level">उन्नत</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-users" style="color: #ff006e;"></i>
+                            टीम सहयोग
+                        </div>
+                        <div class="skill-level">उन्नत</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">भाषाएं</h2>
+                    <div class="language-item">
+                        <span><i class="fas fa-globe"></i> अरबी</span>
+                        <span style="color: #3b82f6; font-weight: 600;">मातृभाषा</span>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">अतिरिक्त कौशल</h2>
+                    <div class="tech-tags">
+                        <span class="tech-tag">उत्पाद प्रदर्शन</span>
+                        <span class="tech-tag">मूल्य बातचीत</span>
+                        <span class="tech-tag">ऑर्डर ट्रैकिंग</span>
+                        <span class="tech-tag">बाजार विश्लेषण</span>
+                        <span class="tech-tag">ग्राहक संबंध</span>
+                        <span class="tech-tag">बिक्री रिपोर्टिंग</span>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="content">
+                <section class="section">
+                    <h2 class="section-title">व्यावसायिक सारांश</h2>
+                    <p class="description">
+                        नजमत अल-हततेफ़ टूर्स में दो साल के अनुभव के साथ इलेक्ट्रॉनिक्स में विशेषज्ञ बिक्री प्रतिनिधि। 
+                        मैं ग्राहकों की जरूरतों को समझने और उपयुक्त समाधान प्रदान करने में उत्कृष्ट हूं। मैंने सम्मान के साथ 
+                        हाई स्कूल डिप्लोमा प्राप्त किया है और किसी भी टीम में रचनात्मक और उत्कृष्ट होने के लिए योग्य हूं।
+                        <br><br>
+                        मैं हमेशा ग्राहकों के साथ सकारात्मक संबंध बनाकर और अपने व्यावसायिक कौशल को लगातार विकसित करके 
+                        बिक्री लक्ष्यों को प्राप्त करने का प्रयास करता हूं। मैं ग्राहकों के साथ व्यवहार में ईमानदारी और 
+                        अखंडता के महत्व में विश्वास करता हूं और सर्वोत्तम संभावित खरीदारी अनुभव प्रदान करने के लिए काम करता हूं।
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">व्यावसायिक अनुभव</h2>
+                    
+                    <div class="experience-item">
+                        <h3 class="job-title">इलेक्ट्रॉनिक्स बिक्री प्रतिनिधि</h3>
+                        <div class="company">नजमत अल-हततेफ़ टूर्स - रियाद</div>
+                        <div class="duration">मई 2023 - मई 2025</div>
+                        <p class="description">
+                            • संभावित और मौजूदा ग्राहकों के लिए विज़िट की पहचान और शेड्यूलिंग<br>
+                            • ग्राहकों को इलेक्ट्रॉनिक डिवाइस सुविधाओं का प्रदर्शन और व्याख्या<br>
+                            • मासिक और त्रैमासिक बिक्री लक्ष्यों की प्राप्ति<br>
+                            • ग्राहक आवश्यकताओं का विश्लेषण और उपयुक्त उत्पादों की सिफारिश<br>
+                            • ग्राहकों के लिए मूल्य उद्धरण और प्रस्ताव तैयार करना और प्रस्तुत करना<br>
+                            • ग्राहकों के साथ कीमतों और बिक्री शर्तों पर बातचीत<br>
+                            • ऑर्डर ट्रैकिंग और समय पर उत्पाद डिलीवरी सुनिश्चित करना
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">ग्राहक सेवा</span>
+                            <span class="tech-tag">बिक्री</span>
+                            <span class="tech-tag">इलेक्ट्रॉनिक्स</span>
+                            <span class="tech-tag">उत्पाद प्रदर्शन</span>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3 class="job-title">मार्केटिंग और ग्राहक समझ पाठ्यक्रम</h3>
+                        <div class="company">माक कंपनी</div>
+                        <div class="duration">अगस्त 2024 - फरवरी 2025</div>
+                        <p class="description">
+                            • मार्केटिंग कौशल और ग्राहक आवश्यकताओं की गहरी समझ विकसित करना<br>
+                            • आधुनिक मार्केटिंग रणनीतियों को सीखना और उन्हें व्यावहारिक रूप से लागू करना<br>
+                            • उपभोक्ता व्यवहार और बाजार विश्लेषण का अध्ययन
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">मार्केटिंग</span>
+                            <span class="tech-tag">उपभोक्ता व्यवहार</span>
+                            <span class="tech-tag">बाजार विश्लेषण</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">व्यावसायिक उपलब्धियां</h2>
+                    
+                    <div class="project-item">
+                        <h3 class="project-title">🎯 बिक्री लक्ष्य प्राप्ति</h3>
+                        <div class="project-tech">उत्कृष्ट प्रदर्शन</div>
+                        <p class="description">
+                            ग्राहक आवश्यकताओं को समझने और उपयुक्त समाधान प्रदान करने के माध्यम से उच्च दरों पर 
+                            मासिक और त्रैमासिक बिक्री लक्ष्यों की प्राप्ति।
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">लक्ष्य प्राप्ति</span>
+                            <span class="tech-tag">ग्राहक विश्लेषण</span>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <h3 class="project-title">🤝 ग्राहक संबंध निर्माण</h3>
+                        <div class="project-tech">ग्राहक उत्कृष्टता</div>
+                        <p class="description">
+                            प्रभावी संचार और उत्कृष्ट ग्राहक सेवा के माध्यम से एक मजबूत और विविध ग्राहक आधार का विकास।
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">संबंध निर्माण</span>
+                            <span class="tech-tag">ग्राहक प्रतिधारण</span>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <h3 class="project-title">🎓 शैक्षणिक उत्कृष्टता</h3>
+                        <div class="project-tech">शैक्षिक उपलब्धि</div>
+                        <p class="description">
+                            उच्च जीपीए के साथ हाई स्कूल सम्मान के साथ स्नातक, जो शैक्षणिक उत्कृष्टता और दृढ़ता को दर्शाता है।
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">शैक्षणिक उत्कृष्टता</span>
+                            <span class="tech-tag">सम्मान स्नातक</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">शिक्षा</h2>
+                    <div class="experience-item">
+                        <h3 class="job-title">हाई स्कूल डिप्लोमा सम्मान के साथ</h3>
+                        <div class="company">उच्च जीपीए उपलब्धि</div>
+                        <p class="description">
+                            सम्मान के साथ माध्यमिक शिक्षा पूरी की, मजबूत शैक्षणिक प्रदर्शन और उत्कृष्टता के प्रति समर्पण का प्रदर्शन।
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>© 2025 हमद माजिद बिन मोहम्मद शुबैली - बिक्री और मार्केटिंग प्रतिनिधि | आपकी टीम के साथ उत्कृष्टता प्राप्त करने के लिए तैयार 🚀</p>
+            <p class="print-only">संपर्क: mjmjh1121@gmail.com | +966597290951</p>
+        </footer>
+    </div>
+
+    <button class="download-btn" onclick="window.print()" title="प्रिंट करें या PDF के रूप में सेव करें">
+        <i class="fas fa-download"></i>
+    </button>
+
+    <script>
+        // Add interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate skill bars on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = Math.random() * 0.3 + 's';
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Add hover effects
+            document.querySelectorAll('.skill-item, .experience-item, .project-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
